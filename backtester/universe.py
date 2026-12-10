@@ -2,7 +2,7 @@
 
 `SECTOR_UNIVERSES` is the canonical sector -> symbol map used across the
 research notebook (Tech, Financials, Energy, Utilities). Pairs are only ever
-tested *within* a sector — sectors are never pooled.
+tested *within* a sector, sectors are never pooled.
 
 `get_point_in_time_universe(sector, as_of_date)` restricts a sector's symbol
 list to the names that were actually S&P 500 constituents as of a given date,
@@ -15,7 +15,7 @@ This is a *partial* survivorship-bias mitigation. It drops names that were not
 yet in the index on the as-of date (so we do not trade a 2019 universe using a
 2024 membership list). It does **not** resurrect companies that were delisted
 or removed before today and therefore never made it into our hand-curated
-sector lists — those are invisible to us. A full fix requires a point-in-time
+sector lists, those are invisible to us. A full fix requires a point-in-time
 constituent *and sector* database such as Compustat / CRSP. We are honest about
 that limitation rather than pretending the bias is gone.
 
@@ -147,7 +147,7 @@ def get_point_in_time_universe(
     """Return the sector's symbols that were S&P 500 constituents as of
     `as_of_date`.
 
-    Falls back to the full (current) sector list — with a logged warning — when
+    Falls back to the full (current) sector list, with a logged warning, when
     the historical file is unavailable, or when the intersection would be empty
     (e.g. the snapshot date is malformed) so a backtest never silently ends up
     with an empty universe.

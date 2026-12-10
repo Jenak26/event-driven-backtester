@@ -1,4 +1,4 @@
-"""Cross-sectional 12-1 momentum — a demonstration strategy.
+"""Cross-sectional 12-1 momentum, a demonstration strategy.
 
 This exists to prove the engine is genuinely strategy-agnostic. It is a
 completely different shape from the pairs trade:
@@ -12,7 +12,7 @@ It plugs into the same event loop with **no changes to the engine core**
 `BaseStrategy`, reads bars through the point-in-time `get_latest_bars` API, and
 emits `SignalEvent`s with explicit share quantities.
 
-It is deliberately NOT tuned to perform well — the point is plumbing, not alpha.
+It is deliberately NOT tuned to perform well, the point is plumbing, not alpha.
 Parameters are textbook defaults (12-month lookback, skip the most recent
 month, long the top quintile). Results are reported honestly, good or bad.
 """
@@ -68,7 +68,7 @@ class CrossSectionalMomentumStrategy(BaseStrategy):
             return
         month_key = (date.year, date.month)
         if month_key == self._last_rebalance_month:
-            return  # already rebalanced this month — rebalance on first bar only
+            return  # already rebalanced this month, rebalance on first bar only
         self._last_rebalance_month = month_key
         self._rebalance()
 
@@ -81,7 +81,7 @@ class CrossSectionalMomentumStrategy(BaseStrategy):
             if m is not None:
                 moms[sym] = m
         if not moms:
-            return  # not enough history yet — stay flat rather than force trades
+            return  # not enough history yet, stay flat rather than force trades
 
         ranked = sorted(moms, key=moms.get, reverse=True)
         n_long = max(1, int(round(len(ranked) * self.top_quantile)))

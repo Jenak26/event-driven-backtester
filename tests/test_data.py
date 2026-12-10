@@ -54,7 +54,7 @@ def test_prices_are_adjusted(spy_handler):
     bars = handler.get_latest_bars("SPY", 1)
     # Adjusted prices exist and are positive
     assert bars["Close"].iloc[0] > 0
-    # Column set matches adjusted OHLCV (no separate 'Adj Close' — auto_adjust merges it)
+    # Column set matches adjusted OHLCV (no separate 'Adj Close': auto_adjust merges it)
     assert "Close" in bars.columns
     assert "Open" in bars.columns
 
@@ -84,7 +84,7 @@ def _synthetic_frames(n=20):
 
 
 def test_preloaded_data_skips_download():
-    """Ticker XYZ does not exist — passing preloaded frames must avoid yfinance."""
+    """Ticker XYZ does not exist, passing preloaded frames must avoid yfinance."""
     q = EventQueue()
     handler = DataHandler(["XYZ"], "2023-01-02", "2023-02-01", q, preloaded=_synthetic_frames())
     handler.update_bars()

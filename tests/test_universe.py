@@ -1,6 +1,6 @@
 # tests/test_universe.py
 """Point-in-time universe loader: parsing, as-of selection, and graceful
-fallback when the historical-constituents file is unavailable (offline-safe —
+fallback when the historical-constituents file is unavailable (offline-safe:
 no network is touched; histories are passed in or written to tmp paths)."""
 import pandas as pd
 import pytest

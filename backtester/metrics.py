@@ -46,7 +46,7 @@ def annualized_return(equity: pd.Series, periods_per_year: int = 252) -> float:
 def calmar_ratio(equity: pd.Series, periods_per_year: int = 252) -> float:
     """Annualized return divided by the absolute value of max drawdown.
 
-    Convention: with no drawdown the ratio is undefined — we return +inf for a
+    Convention: with no drawdown the ratio is undefined, we return +inf for a
     positive/flat curve and -inf for a declining one, so it never silently reads
     as a finite, flattering number.
     """
@@ -91,7 +91,7 @@ def trades_from_fills(fills: pd.DataFrame) -> pd.DataFrame:
     """Reconstruct round-trip trades from a fill ledger.
 
     A trade is one symbol's journey from flat (position 0) back to flat. Its
-    P&L is the sum of cash deltas over that journey — which, because the journey
+    P&L is the sum of cash deltas over that journey, which, because the journey
     nets to zero shares, is the realized P&L net of commission and slippage
     (cash delta per fill = -(qty*price + commission + slippage), exactly as the
     Portfolio books it).

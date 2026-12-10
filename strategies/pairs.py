@@ -42,7 +42,7 @@ def screen_pairs(
     The held-out stage is the multiple-testing control: joint false-positive
     probability per pair is ~in_alpha * oos_alpha (default 0.005). Per-test
     Bonferroni is not used because pair tests share symbols and are strongly
-    dependent — dividing alpha by the test count over-corrects to the point
+    dependent, dividing alpha by the test count over-corrects to the point
     of rejecting everything.
     """
     candidate_pairs = [
@@ -155,7 +155,7 @@ class CointegrationPairsStrategy(BaseStrategy):
     def _discover(self) -> None:
         """Screen pairs point-in-time: only bars that have already elapsed.
 
-        The training window is split — bars up to (train_end - requal_months)
+        The training window is split, bars up to (train_end - requal_months)
         feed the Bonferroni screen; the final requal_months are held out for
         out-of-sample requalification. Only the point-in-time API is used, so
         future data is structurally inaccessible here too.

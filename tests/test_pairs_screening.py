@@ -49,7 +49,7 @@ def test_screen_pairs_rejects_non_cointegrated():
     # Non-cointegrated pair should fail Bonferroni (very strict with only 1 test at p<0.05)
     # Use a loosened threshold just for this test
     result_strict = screen_pairs(prices, fake_sectors, oos_prices=None)
-    # It may or may not pass Bonferroni with 1 test at alpha=0.05 — just verify function runs
+    # It may or may not pass Bonferroni with 1 test at alpha=0.05: just verify function runs
     assert isinstance(result_strict, list)
 
 
@@ -71,7 +71,7 @@ def test_oos_requalification_filters_pair(monkeypatch):
 def test_two_stage_screen_accepts_moderate_cointegration():
     """A moderately cointegrated pair (in-sample p ~0.04) among 10 candidates
     must survive the two-stage screen. Per-test Bonferroni (0.05/10 = 0.005)
-    would wrongly reject it — pair tests share symbols and are dependent, so
+    would wrongly reject it, pair tests share symbols and are dependent, so
     the held-out requalification window is the false-positive control instead.
     """
     rng = np.random.default_rng(11)

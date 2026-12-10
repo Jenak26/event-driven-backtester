@@ -61,4 +61,4 @@ def test_no_fill_when_no_next_bar():
         q.get()
     order = OrderEvent(symbol="SPY", order_type=OrderType.MARKET, quantity=10, direction=SignalDirection.LONG)
     broker.execute_order(order)
-    assert q.empty()  # no fill — no next bar exists
+    assert q.empty()  # no fill, no next bar exists

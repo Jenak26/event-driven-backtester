@@ -4,13 +4,13 @@ nb = nbf.v4.new_notebook()
 cells = []
 
 cells.append(nbf.v4.new_markdown_cell(
-    "# Cointegration Pairs Strategy — Research Notebook\n\n"
+    "# Cointegration Pairs Strategy, Research Notebook\n\n"
     "Pair discovery, out-of-sample validation, walk-forward analysis, tearsheet,\n"
     "and parameter sensitivity. Run top-to-bottom (`Kernel -> Restart & Run All`).\n\n"
     "**Methodology in one paragraph.** The backtest runs over the full 2019–2023\n"
     "window through an event-driven engine (point-in-time bars, next-bar fills,\n"
     "commission + slippage). The strategy is dormant until `TRAIN_END`: on that\n"
-    "bar it screens pairs using only elapsed data — Engle–Granger on log prices\n"
+    "bar it screens pairs using only elapsed data, Engle–Granger on log prices\n"
     "at p < 0.05 over the training window minus the final 3 months, then\n"
     "re-qualification at p < 0.10 on those held-out 3 months. All trading and\n"
     "all reported metrics are from bars **after** `TRAIN_END`, which the\n"
@@ -119,7 +119,7 @@ cells.append(nbf.v4.new_code_cell(
 cells.append(nbf.v4.new_markdown_cell("## 4. Tearsheet (out-of-sample, with costs)"))
 
 cells.append(nbf.v4.new_code_cell(
-    'fig = plot_tearsheet(eq_oos, title="Pairs Strategy — Out-of-Sample 2022–2023 (with costs)")\n'
+    'fig = plot_tearsheet(eq_oos, title="Pairs Strategy: Out-of-Sample 2022–2023 (with costs)")\n'
     "plt.show()"
 ))
 
@@ -128,7 +128,7 @@ cells.append(nbf.v4.new_markdown_cell(
     "Rolling 12-month train / 3-month test windows across 2019–2023. Each window\n"
     "re-screens pairs from scratch on its own training data (9-month screen +\n"
     "3-month requalification holdout) and trades only its test quarter.\n"
-    "`n_pairs = 0` means no pair passed the screen in that window — the\n"
+    "`n_pairs = 0` means no pair passed the screen in that window, the\n"
     "strategy stays flat rather than forcing trades."
 ))
 
@@ -215,7 +215,7 @@ cells.append(nbf.v4.new_code_cell(
 
 CONCLUSION_MD = (
     "## 7. Reading the results honestly\n\n"
-    "The numbers above are what they are — they were **not** tuned until they\n"
+    "The numbers above are what they are, they were **not** tuned until they\n"
     "looked good. Points to take away:\n\n"
     "- **Costs are the headline.** Gross of costs the strategy is roughly flat\n"
     "  (Sharpe ≈ 0); commission and slippage turn it clearly negative, costing\n"
@@ -225,12 +225,12 @@ CONCLUSION_MD = (
     "  failure mode the engine exists to expose: a strategy that looks harmless\n"
     "  gross can be unviable net.\n"
     "- **Regime dependence is visible.** The walk-forward table shows the\n"
-    "  strategy idle in several windows (no pair passes the screen — it stays\n"
+    "  strategy idle in several windows (no pair passes the screen, it stays\n"
     "  flat rather than forcing trades) and uneven performance across traded\n"
     "  windows. Several discovered pairs include META, whose idiosyncratic 2022\n"
     "  collapse broke its cointegrating relationships outright.\n"
     "- **No lucky parameters.** The sensitivity grid is smooth and uniformly\n"
-    "  negative — the headline number is not an artifact of one threshold\n"
+    "  negative, the headline number is not an artifact of one threshold\n"
     "  choice.\n"
     "- **A negative out-of-sample result reported in full is the point of the\n"
     "  exercise.** The engine prevents look-ahead structurally; the validation\n"
@@ -247,7 +247,7 @@ cells.append(nbf.v4.new_markdown_cell(CONCLUSION_MD))
 
 cells.append(nbf.v4.new_markdown_cell(
     "---\n\n"
-    "# Part II — Multi-sector study, richer tearsheet, survivorship mitigation, "
+    "# Part II, Multi-sector study, richer tearsheet, survivorship mitigation, "
     "and a second strategy\n\n"
     "Everything below is additive. Sections 1–7 above are untouched. We now widen "
     "the universe to four sectors, deepen the tearsheet, partially mitigate "
@@ -258,9 +258,9 @@ cells.append(nbf.v4.new_markdown_cell(
 cells.append(nbf.v4.new_markdown_cell(
     "## 8. Wider universe setup (Tech, Financials, Energy, Utilities)\n\n"
     "`SECTOR_UNIVERSES` adds Energy and Utilities to the original two sectors. "
-    "Pairs are still tested **within-sector only** — sectors are never pooled. "
+    "Pairs are still tested **within-sector only**, sectors are never pooled. "
     "Some names may be undownloadable via yfinance because they were acquired and "
-    "delisted (e.g. PXD / Pioneer, acquired by ExxonMobil in 2024) — itself a live "
+    "delisted (e.g. PXD / Pioneer, acquired by ExxonMobil in 2024), itself a live "
     "illustration of survivorship bias. We drop such names and report which."
 ))
 
@@ -284,12 +284,12 @@ cells.append(nbf.v4.new_code_cell(
     "SECTOR_SYMS = {sec: _available(syms) for sec, syms in SECTOR_UNIVERSES.items()}\n"
     "for sec, syms in SECTOR_UNIVERSES.items():\n"
     "    dropped = [s for s in syms if s not in SECTOR_SYMS[sec]]\n"
-    "    tag = f'  (dropped {dropped} — delisted/acquired, no data)' if dropped else ''\n"
+    "    tag = f'  (dropped {dropped}, delisted/acquired, no data)' if dropped else ''\n"
     "    print(f'{sec:<12} {len(SECTOR_SYMS[sec]):>2} usable{tag}')"
 ))
 
 cells.append(nbf.v4.new_markdown_cell(
-    "## 9. Survivorship bias — what it is, and a partial mitigation\n\n"
+    "## 9. Survivorship bias, what it is, and a partial mitigation\n\n"
     "**Survivorship bias** here means our hand-curated sector lists are drawn from "
     "*today's* index membership. Backtesting 2019–2023 on a 2024 list silently "
     "excludes firms that were delisted, acquired, or removed during the period "
@@ -301,7 +301,7 @@ cells.append(nbf.v4.new_markdown_cell(
     "(downloaded on first run; falls back to the current list with a warning if "
     "unavailable). What it fixes: it stops us trading names *before* they joined "
     "the index. What it does **not** fix: it cannot resurrect long-dead tickers "
-    "that never made it into our curated lists in the first place — those are "
+    "that never made it into our curated lists in the first place, those are "
     "invisible to us. A full fix needs a point-in-time constituent **and sector** "
     "database such as Compustat / CRSP. We report the mitigation honestly rather "
     "than claiming the bias is gone."
@@ -310,7 +310,7 @@ cells.append(nbf.v4.new_markdown_cell(
 cells.append(nbf.v4.new_code_cell(
     "hist = load_sp500_constituents()  # downloads from fja05680/sp500 on first run\n"
     "if hist is None:\n"
-    "    print('historical constituents unavailable — falling back to current lists')\n"
+    "    print('historical constituents unavailable, falling back to current lists')\n"
     "else:\n"
     "    print(f'loaded {len(hist)} constituent snapshots '\n"
     "          f'({hist.date.min().date()} … {hist.date.max().date()})\\n')\n"
@@ -328,7 +328,7 @@ cells.append(nbf.v4.new_markdown_cell(
     "within-sector pairs at `TRAIN_END`, trade the 2022–2023 holdout, and also a "
     "full 12/3 walk-forward. Costs on and off, so cost drag is isolated.\n\n"
     "**Hypothesis under test:** low-volatility sectors (Utilities, Energy) have "
-    "lower turnover and smaller cost drag. We report whether it holds — honestly."
+    "lower turnover and smaller cost drag. We report whether it holds, honestly."
 ))
 
 cells.append(nbf.v4.new_code_cell(
@@ -390,14 +390,14 @@ cells.append(nbf.v4.new_markdown_cell(
     "Read the table above honestly. In our runs the answer is **no, not cleanly**:\n\n"
     "- In the 2022–2023 headline window the two-stage screen found **no qualifying "
     "within-sector pairs** in Energy or Utilities at the 2021-12-31 split, so they "
-    "never traded — zero turnover and zero cost drag, but also zero signal. That is "
+    "never traded, zero turnover and zero cost drag, but also zero signal. That is "
     "not the hypothesised 'low vol → efficient trading' effect; it is simply "
     "*absence of cointegration* in that window.\n"
     "- Across the full walk-forward, Energy and Utilities **do** trade in other "
     "windows and their mean traded-window Sharpe is **negative**, no better than "
     "Tech or Financials.\n"
     "- Tech and Financials, which do trade in the headline window, are dominated by "
-    "cost drag (≈0.8 and ≈1.3 Sharpe points) — the same failure mode as the "
+    "cost drag (≈0.8 and ≈1.3 Sharpe points), the same failure mode as the "
     "original result.\n\n"
     "So lower realised volatility did not translate into a cost or Sharpe advantage "
     "here. We report it rather than discarding the inconvenient sectors."
@@ -420,7 +420,7 @@ cells.append(nbf.v4.new_code_cell(
 ))
 
 cells.append(nbf.v4.new_markdown_cell(
-    "## 11. Extended tearsheet — Calmar, monthly heatmap, trade-level analysis\n\n"
+    "## 11. Extended tearsheet, Calmar, monthly heatmap, trade-level analysis\n\n"
     "On the original combined-universe out-of-sample run (`eq_oos` from Section 2). "
     "Adds the Calmar ratio, a monthly-returns heatmap (diverging colormap), and a "
     "trade-level breakdown (P&L histogram, win rate, profit factor, holding period) "
@@ -444,13 +444,13 @@ cells.append(nbf.v4.new_code_cell(
 ))
 
 cells.append(nbf.v4.new_code_cell(
-    'plot_monthly_heatmap(eq_oos, title="Monthly Returns (%) — Pairs OOS 2022–2023")\n'
+    'plot_monthly_heatmap(eq_oos, title="Monthly Returns (%): Pairs OOS 2022–2023")\n'
     "plt.tight_layout(); plt.show()"
 ))
 
 cells.append(nbf.v4.new_code_cell(
     "ax, _ = plot_trade_analysis(fills_oos,\n"
-    '    title="Pairs Trade P&L (cost-adjusted) — OOS 2022–2023")\n'
+    '    title="Pairs Trade P&L (cost-adjusted): OOS 2022–2023")\n'
     "plt.tight_layout(); plt.show()"
 ))
 
@@ -458,7 +458,7 @@ cells.append(nbf.v4.new_markdown_cell(
     "## 12. Cost-sensitivity grid across all four sectors\n\n"
     "Out-of-sample Sharpe as a function of commission (\\$0–0.002/share) and "
     "slippage (0–10 bps), a 5×5 grid per sector. Sectors that found no pairs in "
-    "the headline window are flat across the grid (Sharpe ≈ 0) — shown for "
+    "the headline window are flat across the grid (Sharpe ≈ 0), shown for "
     "completeness rather than hidden."
 ))
 
@@ -482,20 +482,20 @@ cells.append(nbf.v4.new_code_cell(
     "    sns.heatmap(grid, ax=ax, annot=True, fmt='.2f', cmap='RdYlGn', center=0.0,\n"
     "                xticklabels=[f'{s:.0f}' for s in slippages],\n"
     "                yticklabels=[f'{c:.4f}' for c in commissions])\n"
-    "    ax.set_title(f'{sector.capitalize()} — OOS Sharpe')\n"
+    "    ax.set_title(f'{sector.capitalize()}, OOS Sharpe')\n"
     "    ax.set_xlabel('slippage (bps)'); ax.set_ylabel('commission ($/share)')\n"
     "plt.tight_layout(); plt.show()"
 ))
 
 cells.append(nbf.v4.new_markdown_cell(
     "## 13. A second strategy: cross-sectional momentum (engine extensibility)\n\n"
-    "`CrossSectionalMomentumStrategy` is a *completely different* strategy type — "
-    "single-leg, long-only, monthly-rebalancing, multi-position — yet it runs on "
+    "`CrossSectionalMomentumStrategy` is a *completely different* strategy type, "
+    "single-leg, long-only, monthly-rebalancing, multi-position, yet it runs on "
     "the **same engine with zero core changes**. It ranks the Tech universe by 12-1 "
     "momentum each month, longs the top quintile equal-weight, and starts trading "
     "at `TRAIN_END` (same OOS window as pairs). It is **not** tuned to perform "
     "well; defaults are textbook. We report it side-by-side with pairs on Tech, "
-    "honestly — including a punishing drawdown."
+    "honestly, including a punishing drawdown."
 ))
 
 cells.append(nbf.v4.new_code_cell(
@@ -539,7 +539,7 @@ cells.append(nbf.v4.new_code_cell(
     "ax.plot(eq_mom_oos.index, eq_mom_oos['equity'], label='momentum', color='#4c78a8')\n"
     "ax.plot(eq_pairs_tech_oos.index, eq_pairs_tech_oos['equity'], label='pairs', color='#e45756')\n"
     "ax.axhline(INITIAL_CAPITAL, color='k', lw=0.5, ls='--')\n"
-    "ax.set_title('Momentum vs Pairs — Tech universe, OOS 2022-2023'); ax.legend(); ax.grid(alpha=0.3)\n"
+    "ax.set_title('Momentum vs Pairs, Tech universe, OOS 2022-2023'); ax.legend(); ax.grid(alpha=0.3)\n"
     "plt.tight_layout(); plt.show()"
 ))
 
@@ -548,7 +548,7 @@ cells.append(nbf.v4.new_markdown_cell(
     "Momentum on Tech posts a *positive* OOS Sharpe but a savage max drawdown "
     "(concentrated long-only exposure straight through the 2022 tech sell-off), so "
     "its Calmar is poor. A positive Sharpe with a ~45% drawdown is not a good "
-    "strategy — it is a small, undiversified long book that happened to recover in "
+    "strategy, it is a small, undiversified long book that happened to recover in "
     "2023. The point of this section is **not** that momentum beats pairs; it is "
     "that a structurally different strategy plugged into the unchanged engine and "
     "produced coherent, fully-costed, honestly-reported numbers. The plug-in "

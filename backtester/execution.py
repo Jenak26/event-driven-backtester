@@ -14,7 +14,7 @@ class SimBroker:
     def execute_order(self, event: OrderEvent) -> None:
         next_open = self.data.get_next_open(event.symbol)
         if next_open is None:
-            return  # no next bar — cannot fill
+            return  # no next bar, cannot fill
 
         slippage_per_share = next_open * self.slippage_bps / 10_000
         if event.quantity > 0:

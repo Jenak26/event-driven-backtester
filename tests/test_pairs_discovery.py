@@ -139,7 +139,7 @@ def test_exit_unwinds_exact_entry_quantities():
     # Spread spiked high: short A, long B
     assert entry_qty["AAA"] < 0
     assert entry_qty["BBB"] > 0
-    # Exit must negate the exact entry quantities — not flatten the symbol —
+    # Exit must negate the exact entry quantities: not flatten the symbol:
     # so pairs sharing a leg cannot corrupt each other's positions.
     for sym in ("AAA", "BBB"):
         assert exit_qty[sym] == -entry_qty[sym]

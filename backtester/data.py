@@ -25,7 +25,7 @@ class DataHandler:
         self._cursor: int = 0
         self._dates: pd.DatetimeIndex = pd.DatetimeIndex([])
         if preloaded is not None:
-            # Crop to [start, end) — same semantics as a yfinance download
+            # Crop to [start, end): same semantics as a yfinance download
             start_ts, end_ts = pd.Timestamp(start), pd.Timestamp(end)
             for sym in symbols:
                 df = preloaded[sym]
