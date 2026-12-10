@@ -6,7 +6,6 @@ __pycache__/
 *.ipynb_checkpoints
 dist/
 build/
-.claude/settings.local.json
 .env
 .venv/
 venv/
@@ -19,3 +18,8 @@ data/
 # Internal planning / design notes — not for publication
 backtester_plan.md
 docs/superpowers/
+
+# AI assistant files (kept local)
+.claude/
+CLAUDE.md
+AGENTS.md
